@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta name="description" content="Review and manage your saved Gemini memories.">
+    <title>Your memory · Gemini AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='memory-v1') }}">
+    <script defer src="{{ url_for('static', filename='memory.js', v='memory-v1') }}"></script>
+  </head>
+  <body>
+    <div class="memory-page">
+      <header class="memory-page-header">
+        <a class="memory-page-brand" href="/" aria-label="Gemini AI home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5c1.9 7.3 5.2 10.6 12.5 13.5-7.3 1.9-10.6 5.2-12.5 13.5C14.1 21.2 10.8 17.9 3.5 16 10.8 13.1 14.1 9.8 16 2.5Z" fill="currentColor"/>
+          </svg>
+          <span>Gemini AI</span>
+        </a>
+        <a class="back-to-chat" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          <span>Back to chat</span>
+        </a>
+      </header>
+
+      <main class="memory-manager">
+        <div class="memory-title-row">
+          <div>
+            <p class="eyebrow">PERSONALIZATION</p>
+            <h1>Your memory</h1>
+            <p>Review the useful details Gemini has saved from your conversations. You can remove any item whenever you like.</p>
+          </div>
+          <button class="memory-clear-all" id="clearAllMemoriesButton" type="button" disabled>
+            Clear all memories
+          </button>
+        </div>
+
+        <div class="memory-privacy-note">
+          <span class="memory-indicator-dot" aria-hidden="true"></span>
+          <span>Memories are stored in <strong>memory.db</strong> on this computer and are only used to personalize your Gemini conversations.</span>
+        </div>
+
+        <section id="memoryList" class="memory-list" aria-live="polite" aria-busy="true">
+          <div class="memory-loading">Loading your saved memories…</div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="memory-dialog" id="clearMemoriesDialog" aria-labelledby="clearMemoriesTitle">
+      <h2 id="clearMemoriesTitle">Clear all saved memories?</h2>
+      <p>This permanently removes every saved memory for this user. Your chat history will not be deleted.</p>
+      <div class="memory-dialog-actions">
+        <button id="cancelClearMemoriesButton" type="button">Cancel</button>
+        <button class="confirm-delete" id="confirmClearMemoriesButton" type="button">Clear memories</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="memoryToast" role="status" aria-live="polite"></div>
+  </body>
+</html>
